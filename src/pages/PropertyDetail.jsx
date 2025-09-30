@@ -1,5 +1,6 @@
 // src/pages/PropertyDetails.jsx
 import { useParams, useNavigate } from "react-router-dom";
+import React, { useState } from "react";
 
 const properties = [
   {
@@ -68,6 +69,35 @@ export default function PropertyDetails() {
   const navigate = useNavigate();
   const handleViewMore = () => {
     navigate(`/properties?show=all`);
+  };
+
+  const today = new Date();
+  const formattedDate = today.toISOString().split("T")[0];
+
+  // Get current time in HH:MM format
+  const formattedTime = today.toTimeString().slice(0, 5);
+
+  const [date, setDate] = useState(formattedDate);
+  const [time, setTime] = useState(formattedTime);
+  const [adults, setAdults] = useState(1);
+  const [children, setChildren] = useState(0);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const formData = {
+      date,
+      time,
+      adults,
+      children,
+    };
+
+    console.log("Form Submitted:", formData);
+    alert(`Booking Details:
+    Date: ${date}
+    Time: ${time}
+    Adults: ${adults}
+    Children: ${children}`);
   };
 
   return (
@@ -168,12 +198,58 @@ export default function PropertyDetails() {
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Left Column */}
         <div className="md:col-span-2 space-y-8">
+          <div className="grid sm:grid-cols-4 grid-cols-1 gap-2">
+            <div className="sm:col-span-3">
+              <div className="inline-flex">
+                <h1 className="text-3xl font-bold text-gray-800">
+                  {property.title}
+                </h1>
+                <span className="bg-red-500 text-white text-sm py-2 px-5 rounded-full mx-4">
+                  {property.category === "sale" ? "For Sale" : "For Rent"}
+                </span>
+              </div>
+              <div>
+                <p className="text-gray-600 inline-flex text-lg my-2 capitalize">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    class="size-5 my-auto"
+                  >
+                    <path d="M8.543 2.232a.75.75 0 0 0-1.085 0l-5.25 5.5A.75.75 0 0 0 2.75 9H4v4a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1a1 1 0 1 1 2 0v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1V9h1.25a.75.75 0 0 0 .543-1.268l-5.25-5.5Z" />
+                  </svg>
+                  {property.type}
+                </p>
+              </div>
+              <div>
+                <p className="text-gray-600 text-lg mt-1 inline-flex">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    class="size-5 my-auto"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="m9.69 18.933.003.001C9.89 19.02 10 19 10 19s.11.02.308-.066l.002-.001.006-.003.018-.008a5.741 5.741 0 0 0 .281-.14c.186-.096.446-.24.757-.433.62-.384 1.445-.966 2.274-1.765C15.302 14.988 17 12.493 17 9A7 7 0 1 0 3 9c0 3.492 1.698 5.988 3.355 7.584a13.731 13.731 0 0 0 2.273 1.765 11.842 11.842 0 0 0 .976.544l.062.029.018.008.006.003ZM10 11.25a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  {property.location}
+                </p>
+              </div>
+            </div>
+            <div className="text-end">
+              <p className="text-red-600 font-bold text-2xl mt-2">
+                {property.category === "sale"
+                  ? `$${property.price?.toLocaleString()}`
+                  : `$${property.rent}/month`}
+              </p>
+            </div>
+          </div>
+
           {/* Image Gallery */}
-          <div className="grid grid-cols-2 gap-4">
-            <img
-              src={property.image}
-              className="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg hover:scale-105 transition"
-            />
+          <div className="grid grid-cols-1 gap-4 mt-10">
             <img
               src={property.image}
               className="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg hover:scale-105 transition"
@@ -181,17 +257,16 @@ export default function PropertyDetails() {
           </div>
 
           {/* Property Info */}
-          <div className="bg-white p-6 rounded-3xl shadow-xl">
-            <h1 className="text-3xl font-bold text-gray-800">
-              {property.title}
-            </h1>
-            <p className="text-gray-600 mt-1">📍 {property.location}</p>
-            <p className="text-gray-600">🏠 {property.type}</p>
-            <p className="text-red-600 font-bold text-2xl mt-2">
-              {property.category === "sale"
-                ? `$${property.price?.toLocaleString()}`
-                : `$${property.rent}/month`}
-            </p>
+          <div className="bg-white p-6 rounded-3xl shadow-xl border border-gray-200">
+            <div class="flex items-center space-x-3 mb-10">
+              <div class="w-0.5 h-12 bg-red-700"></div>
+              <div class="ml-1 mr-4 text-start tracking-widest">
+                <h3 class="capitalize text-red-700 font-bold text-xl sm:text-2xl md:text-2xl lg:text-2xl">
+                  Property Details
+                </h3>
+              </div>
+              <div class="flex-1 border-t border-red-400"></div>
+            </div>
 
             {/* Features */}
             <div className="grid grid-cols-3 gap-4 mt-4">
@@ -205,48 +280,37 @@ export default function PropertyDetails() {
                 📐 1200 sqft
               </div>
             </div>
+          </div>
 
+          <div className="bg-white p-6 rounded-3xl shadow-xl border border-gray-200">
             {/* Description */}
             <div className="mt-6 text-gray-700">
-              <h2 className="text-2xl font-semibold mb-2 border-b pb-1">
-                Description
-              </h2>
+              <div class="flex items-center space-x-3 mb-10">
+                <div class="w-0.5 h-12 bg-red-700"></div>
+                <div class="ml-1 mr-4 text-start tracking-widest">
+                  <h3 class="capitalize text-red-700 font-bold text-xl sm:text-2xl md:text-2xl lg:text-2xl">
+                    Description
+                  </h3>
+                </div>
+                <div class="flex-1 border-t border-red-400"></div>
+              </div>
+
               <p className="text-gray-600">{property.description}</p>
             </div>
           </div>
-        </div>
-
-        {/* Right Column */}
-        <div className="space-y-8 md:sticky md:top-20">
-          {/* Schedule Tour */}
-          <div className="bg-gradient-to-r from-red-500 to-red-700 rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition">
-            <div className="p-6 text-white font-bold text-xl">
-              Schedule a Tour
-            </div>
-            <form className="p-6 space-y-4 bg-white rounded-b-3xl">
-              <input
-                type="text"
-                placeholder="Your Name"
-                className="w-full px-4 py-2 border rounded-xl focus:ring-2 focus:ring-red-400"
-              />
-              <input
-                type="email"
-                placeholder="Email"
-                className="w-full px-4 py-2 border rounded-xl focus:ring-2 focus:ring-red-400"
-              />
-              <input
-                type="date"
-                className="w-full px-4 py-2 border rounded-xl focus:ring-2 focus:ring-red-400"
-              />
-              <button className="w-full bg-red-500 text-white font-bold py-2 rounded-xl hover:bg-red-600 transition transform hover:-translate-y-1">
-                Book Tour
-              </button>
-            </form>
-          </div>
 
           {/* Reviews */}
-          <div className="bg-white rounded-3xl shadow-xl p-6 hover:shadow-2xl transition">
-            <h2 className="text-2xl font-bold mb-4 border-b pb-2">Reviews</h2>
+          <div className="bg-white rounded-3xl shadow-xl p-6 border border-gray-200">
+            <div class="flex items-center space-x-3 mb-10">
+              <div class="w-0.5 h-12 bg-red-700"></div>
+              <div class="ml-1 mr-4 text-start tracking-widest">
+                <h3 class="capitalize text-red-700 font-bold text-xl sm:text-2xl md:text-2xl lg:text-2xl">
+                  Reviews
+                </h3>
+              </div>
+              <div class="flex-1 border-t border-red-400"></div>
+            </div>
+
             <div className="space-y-4">
               {["John Doe", "Jane Smith"].map((name, idx) => (
                 <div
@@ -270,61 +334,192 @@ export default function PropertyDetails() {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Right Column */}
+        <div className="space-y-8 md:sticky md:top-20">
+          {/* Schedule Tour */}
+          <div className="bg-gradient-to-r from-red-500 to-red-700 rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition">
+            <div className="p-6 text-white font-bold text-xl">
+              Schedule a Tour
+            </div>
+            <form
+              onSubmit={handleSubmit}
+              className="p-6 space-y-4 bg-white rounded-b-3xl shadow-lg max-w-md mx-auto"
+            >
+              {/* Date */}
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="w-full px-4 py-2 border border-gray-400 rounded focus:ring-2 focus:ring-red-400"
+                required
+              />
+
+              {/* Time */}
+              <input
+                type="time"
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+                className="w-full px-4 py-2 border border-gray-400 rounded focus:ring-2 focus:ring-red-400"
+                required
+              />
+
+              {/* Adults */}
+              <div className="px-4 ">
+                <label className="font-medium">Adults</label>
+                <div className="flex items-center space-x-7 my-5">
+                  <button
+                    type="button"
+                    onClick={() => setAdults(Math.max(1, adults - 1))}
+                    className="p-2 bg-red-400 text-lg rounded text-white hover:bg-red-700"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      class="size-5"
+                    >
+                      <path d="M3.75 7.25a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5Z" />
+                    </svg>
+                  </button>
+                  <span>{adults}</span>
+                  <button
+                    type="button"
+                    onClick={() => setAdults(adults + 1)}
+                    className="p-2 bg-red-400 text-lg rounded text-white hover:bg-red-700"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      class="size-5"
+                    >
+                      <path d="M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              {/* Children */}
+              <div className="px-4">
+                <label className="font-medium">Children</label>
+                <div className="flex items-center space-x-7 my-5">
+                  <button
+                    type="button"
+                    onClick={() => setChildren(Math.max(0, children - 1))}
+                    className="p-2 bg-red-400 text-lg rounded text-white hover:bg-red-700"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      class="size-5"
+                    >
+                      <path d="M3.75 7.25a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5Z" />
+                    </svg>
+                  </button>
+                  <span>{children}</span>
+                  <button
+                    type="button"
+                    onClick={() => setChildren(children + 1)}
+                    className="p-2 bg-red-400 text-lg rounded text-white hover:bg-red-700"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      class="size-5"
+                    >
+                      <path d="M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div className="border border-gray-200"></div>
+              {/* Submit */}
+              <button
+                type="submit"
+                className="w-full bg-red-500 text-white font-bold py-2 rounded-xl hover:bg-red-600 transition transform hover:-translate-y-1"
+              >
+                Book Tour
+              </button>
+            </form>
+          </div>
 
           {/* Agent */}
-          <div className="bg-white rounded-3xl shadow-xl p-6 hover:shadow-2xl transition">
-            <h2 className="text-2xl font-bold mb-4 border-b pb-2">
-              Agent Info
-            </h2>
-            <div className="flex flex-col items-center gap-4">
+          <div className="bg-white rounded-3xl shadow-xl p-6 hover:shadow-2xl transition border border-gray-200">
+            <div class="flex items-center space-x-3 mb-10">
+              <div class="w-0.5 h-12 bg-red-700"></div>
+              <div class="ml-1 mr-4 text-start tracking-widest">
+                <h3 class="capitalize text-red-700 font-bold text-xl sm:text-2xl md:text-2xl lg:text-2xl">
+                  Agent Info
+                </h3>
+              </div>
+              <div class="flex-1 border-t border-red-400"></div>
+            </div>
+
+            <div className="flex flex-row items-center gap-4">
               <img
                 src="https://randomuser.me/api/portraits/men/32.jpg"
                 className="w-20 h-20 rounded-full object-cover shadow-lg"
               />
-              <p className="font-semibold text-lg">Michael Realtor</p>
-              <p className="text-gray-600">+1 (123) 456-7890</p>
-              <div className="flex gap-4 mt-2">
-                <button className="bg-green-500 text-white px-4 py-2 rounded-xl hover:bg-green-600 transition">
-                  Call
-                </button>
-                <button className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600 transition">
-                  Email
-                </button>
+              <div>
+                <p className="font-semibold text-xl">Michael Realtor</p>
+                <p className="font-normal text-sm">Agent of Property</p>
+              </div>
+            </div>
+            <div className="p-5">
+              <div>
+                <p className="text-gray-600 inline-flex text-lg my-2 capitalize">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    class="size-5 my-auto mr-5"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="m7.539 14.841.003.003.002.002a.755.755 0 0 0 .912 0l.002-.002.003-.003.012-.009a5.57 5.57 0 0 0 .19-.153 15.588 15.588 0 0 0 2.046-2.082c1.101-1.362 2.291-3.342 2.291-5.597A5 5 0 0 0 3 7c0 2.255 1.19 4.235 2.292 5.597a15.591 15.591 0 0 0 2.046 2.082 8.916 8.916 0 0 0 .189.153l.012.01ZM8 8.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  302 Av Park, New York
+                </p>
+              </div>
+              <div>
+                <p className="text-gray-600 inline-flex text-lg my-2 capitalize">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    class="size-5 my-auto mr-5"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="m3.855 7.286 1.067-.534a1 1 0 0 0 .542-1.046l-.44-2.858A1 1 0 0 0 4.036 2H3a1 1 0 0 0-1 1v2c0 .709.082 1.4.238 2.062a9.012 9.012 0 0 0 6.7 6.7A9.024 9.024 0 0 0 11 14h2a1 1 0 0 0 1-1v-1.036a1 1 0 0 0-.848-.988l-2.858-.44a1 1 0 0 0-1.046.542l-.534 1.067a7.52 7.52 0 0 1-4.86-4.859Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  (234) 0200 17813
+                </p>
+              </div>
+              <div>
+                <p className="text-gray-600 inline-flex text-lg my-2 capitalize">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    class="size-5 my-auto mr-5"
+                  >
+                    <path d="M2.5 3A1.5 1.5 0 0 0 1 4.5v.793c.026.009.051.02.076.032L7.674 8.51c.206.1.446.1.652 0l6.598-3.185A.755.755 0 0 1 15 5.293V4.5A1.5 1.5 0 0 0 13.5 3h-11Z" />
+                    <path d="M15 6.954 8.978 9.86a2.25 2.25 0 0 1-1.956 0L1 6.954V11.5A1.5 1.5 0 0 0 2.5 13h11a1.5 1.5 0 0 0 1.5-1.5V6.954Z" />
+                  </svg>
+                  lisa@gmail.com
+                </p>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Details Section */}
-      <div className="max-w-5xl mx-auto px-6 py-10">
-        <img
-          src={property.image}
-          alt={property.title}
-          className="w-full h-96 object-cover rounded-xl shadow-lg mb-6"
-        />
-
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">
-          {property.title}
-        </h1>
-        <p className="text-gray-600 mb-2">📍 {property.location}</p>
-        <p className="text-gray-600 mb-2">🏠 {property.type}</p>
-
-        <p className="text-red-600 font-extrabold text-2xl mb-6">
-          {property.category === "sale"
-            ? `$${property.price?.toLocaleString()}`
-            : `$${property.rent}/month`}
-        </p>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-gray-700 mb-6">
-          <p>🛏 3 Beds</p>
-          <p>🛁 2 Baths</p>
-          <p>📐 1200 sqft</p>
-        </div>
-
-        <div className="mt-6 text-gray-700 leading-relaxed">
-          <h2 className="text-xl font-semibold mb-2">Description</h2>
-          <p>{property.description}</p>
         </div>
       </div>
     </div>
