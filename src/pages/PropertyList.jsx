@@ -43,7 +43,7 @@ const properties = [
     rent: 2000,
     category: "rent",
     image:
-      "https://images.pexels.com/photos/259962/pexels-photo-259962.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
 ];
 

@@ -11,10 +11,13 @@ const properties = [
     price: 500000,
     rent: null,
     category: "sale",
+    beds: 3,
+    baths: 2,
+    sqft: "1,878",
     description:
       "A luxury house with modern design and beautiful views. Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar. When she reached the first hills of the Italic Mountains, she had a last view back on the skyline of her hometown Bookmarksgrove, the headline of Alphabet Village and the subline of her own road, the Line Lane. Pityful a rethoric question ran over her cheek, then she continued her way.",
     image:
-      "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "https://images.pexels.com/photos/259962/pexels-photo-259962.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
   {
     id: 2,
@@ -24,10 +27,13 @@ const properties = [
     price: 300000,
     rent: null,
     category: "sale",
+    beds: 3,
+    baths: 2,
+    sqft: "1,878",
     description:
       "A modern apartment in the heart of Los Angeles. Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar. When she reached the first hills of the Italic Mountains, she had a last view back on the skyline of her hometown Bookmarksgrove, the headline of Alphabet Village and the subline of her own road, the Line Lane. Pityful a rethoric question ran over her cheek, then she continued her way.",
     image:
-      "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "https://images.pexels.com/photos/271618/pexels-photo-271618.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
   {
     id: 3,
@@ -36,11 +42,14 @@ const properties = [
     location: "New York",
     price: null,
     rent: 1500,
+    beds: 3,
+    baths: 2,
+    sqft: "1,878",
     category: "rent",
     description:
       "A cozy condo perfect for small families or couples.Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar. When she reached the first hills of the Italic Mountains, she had a last view back on the skyline of her hometown Bookmarksgrove, the headline of Alphabet Village and the subline of her own road, the Line Lane. Pityful a rethoric question ran over her cheek, then she continued her way.",
     image:
-      "https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
   {
     id: 4,
@@ -49,11 +58,14 @@ const properties = [
     location: "New York",
     price: null,
     rent: 2000,
+    beds: 3,
+    baths: 2,
+    sqft: "1,878",
     category: "rent",
     description:
       "Spacious apartment with 3 bedrooms and modern facilities.Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar. When she reached the first hills of the Italic Mountains, she had a last view back on the skyline of her hometown Bookmarksgrove, the headline of Alphabet Village and the subline of her own road, the Line Lane. Pityful a rethoric question ran over her cheek, then she continued her way.",
     image:
-      "https://images.pexels.com/photos/259962/pexels-photo-259962.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
 ];
 
@@ -271,13 +283,13 @@ export default function PropertyDetails() {
             {/* Features */}
             <div className="grid grid-cols-3 gap-4 mt-4">
               <div className="flex items-center gap-2 bg-red-50 rounded-xl px-4 py-2 font-semibold">
-                🛏 3 Beds
+                🛏 {property.beds} Beds
               </div>
               <div className="flex items-center gap-2 bg-red-50 rounded-xl px-4 py-2 font-semibold">
-                🛁 2 Baths
+                🛁 {property.baths} Baths
               </div>
               <div className="flex items-center gap-2 bg-red-50 rounded-xl px-4 py-2 font-semibold">
-                📐 1200 sqft
+                📐 {property.sqft} sqft
               </div>
             </div>
           </div>
