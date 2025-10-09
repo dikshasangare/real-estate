@@ -117,24 +117,25 @@ export default function PropertyDetails() {
       {/* Banner Section */}
       <div className="relative -mt-20">
         <div
-          className="bg-gradient-to-b from-red-500 to-red-800 h-[550px] flex flex-col items-center justify-center text-white px-4 bg-cover bg-center bg-no-repeat"
+          className="bg-gradient-to-b from-red-500 to-red-800 h-[450px] sm:h-[500px] md:h-[550px] flex flex-col items-center justify-center text-white px-4 sm:px-6 md:px-10 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage:
-              "url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=90&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')",
+              "url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=90&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0')",
           }}
         >
           <div className="absolute inset-0 text-white bg-black/25"></div>
-          <div className="relative z-10 text-center my-auto">
-            <div className="text-lg md:text-xl mb-5">
+          <div className="relative z-10 text-center my-auto px-2 sm:px-4">
+            {/* Breadcrumb */}
+            <div className="text-base sm:text-lg md:text-xl mb-5">
               <div className="flex justify-center" aria-label="Breadcrumb">
-                <ol className="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
+                <ol className="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse flex-wrap justify-center">
                   <li className="inline-flex items-center">
                     <a
                       href="/"
-                      className="inline-flex items-center text-sm font-medium text-white hover:text-red-600"
+                      className="inline-flex items-center text-sm sm:text-base font-medium text-white hover:text-red-300 transition-colors"
                     >
                       <svg
-                        className="w-3 h-3 me-2.5"
+                        className="w-3 h-3 sm:w-4 sm:h-4 me-2.5"
                         aria-hidden="true"
                         xmlns="http://www.w3.org/2000/svg"
                         fill="currentColor"
@@ -145,13 +146,14 @@ export default function PropertyDetails() {
                       Home
                     </a>
                   </li>
+
                   <li aria-current="page">
                     <button
                       onClick={handleViewMore}
                       className="flex items-center cursor-pointer"
                     >
                       <svg
-                        className="rtl:rotate-180 w-3 h-3 text-white mx-1"
+                        className="rtl:rotate-180 w-3 h-3 sm:w-4 sm:h-4 text-white mx-1"
                         aria-hidden="true"
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
@@ -165,15 +167,16 @@ export default function PropertyDetails() {
                           d="m1 9 4-4-4-4"
                         />
                       </svg>
-                      <span className="ms-1 text-sm font-medium text-white md:ms-2">
+                      <span className="ms-1 text-sm sm:text-base font-medium text-white md:ms-2">
                         Properties
                       </span>
                     </button>
                   </li>
+
                   <li aria-current="page">
                     <div className="flex items-center">
                       <svg
-                        className="rtl:rotate-180 w-3 h-3 text-white mx-1"
+                        className="rtl:rotate-180 w-3 h-3 sm:w-4 sm:h-4 text-white mx-1"
                         aria-hidden="true"
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
@@ -187,7 +190,7 @@ export default function PropertyDetails() {
                           d="m1 9 4-4-4-4"
                         />
                       </svg>
-                      <span className="ms-1 text-sm font-medium text-white md:ms-2">
+                      <span className="ms-1 text-sm sm:text-base font-medium text-white md:ms-2 break-words text-center">
                         {property.title}
                       </span>
                     </div>
@@ -196,8 +199,9 @@ export default function PropertyDetails() {
               </div>
             </div>
 
-            <div className=" inline-flex text-5xl">
-              <h1 className="text-center text-white text-5xl font-extrabold mb-2 font-serif pr-1">
+            {/* Title */}
+            <div className="inline-flex text-3xl sm:text-4xl md:text-5xl">
+              <h1 className="text-center text-white font-extrabold mb-2 font-serif leading-tight px-2">
                 {property.category === "sale"
                   ? "Choose Your Home for Sale"
                   : "Choose Your Home for Rent"}
@@ -212,21 +216,23 @@ export default function PropertyDetails() {
         <div className="md:col-span-2 space-y-8">
           <div className="grid sm:grid-cols-4 grid-cols-1 gap-2">
             <div className="sm:col-span-3">
-              <div className="inline-flex">
-                <h1 className="text-3xl font-bold text-gray-800">
+              <div className="md:inline-flex">
+                <h1 className="text-xl md:text-3xl font-bold text-gray-800">
                   {property.title}
                 </h1>
-                <span className="bg-red-500 text-white text-sm py-2 px-5 rounded-full mx-4">
-                  {property.category === "sale" ? "For Sale" : "For Rent"}
-                </span>
+                <div className="my-5 md:my-auto mx-0 md:mx-4">
+                  <span className="bg-red-500  text-white text-xs md:text-sm py-2 px-5 rounded-full">
+                    {property.category === "sale" ? "For Sale" : "For Rent"}
+                  </span>
+                </div>
               </div>
               <div>
-                <p className="text-gray-600 inline-flex text-lg my-2 capitalize">
+                <p className="text-gray-600 inline-flex text-sm md:text-lg my-2 capitalize">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 16 16"
                     fill="currentColor"
-                    class="size-5 my-auto"
+                    class="size-5 my-auto mr-2"
                   >
                     <path d="M8.543 2.232a.75.75 0 0 0-1.085 0l-5.25 5.5A.75.75 0 0 0 2.75 9H4v4a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1a1 1 0 1 1 2 0v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1V9h1.25a.75.75 0 0 0 .543-1.268l-5.25-5.5Z" />
                   </svg>
@@ -234,12 +240,12 @@ export default function PropertyDetails() {
                 </p>
               </div>
               <div>
-                <p className="text-gray-600 text-lg mt-1 inline-flex">
+                <p className="text-gray-600 text-sm md:text-lg mt-1 inline-flex">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 20 20"
                     fill="currentColor"
-                    class="size-5 my-auto"
+                    class="size-5 my-auto mr-2"
                   >
                     <path
                       fill-rule="evenodd"
@@ -251,8 +257,8 @@ export default function PropertyDetails() {
                 </p>
               </div>
             </div>
-            <div className="text-end">
-              <p className="text-red-600 font-bold text-2xl mt-2">
+            <div className="md:text-end">
+              <p className="text-red-600 font-bold text-lg md:text-2xl mt-2">
                 {property.category === "sale"
                   ? `$${property.price?.toLocaleString()}`
                   : `$${property.rent}/month`}
@@ -269,10 +275,10 @@ export default function PropertyDetails() {
           </div>
 
           {/* Property Info */}
-          <div className="bg-white p-6 rounded-3xl shadow-xl border border-gray-200">
-            <div class="flex items-center space-x-3 mb-10">
+          <div className="bg-white p-4 md:p-6 rounded-3xl shadow-xl border border-gray-200">
+            <div class="flex items-center space-x-3 mb-5 md:mb-10">
               <div class="w-0.5 h-12 bg-red-700"></div>
-              <div class="ml-1 mr-4 text-start tracking-widest">
+              <div class="md:ml-1 md:mr-4 text-start tracking-widest">
                 <h3 class="capitalize text-red-700 font-bold text-xl sm:text-2xl md:text-2xl lg:text-2xl">
                   Property Details
                 </h3>
@@ -281,7 +287,7 @@ export default function PropertyDetails() {
             </div>
 
             {/* Features */}
-            <div className="grid grid-cols-3 gap-4 mt-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
               <div className="flex items-center gap-2 bg-red-50 rounded-xl px-4 py-2 font-semibold">
                 🛏 {property.beds} Beds
               </div>
@@ -294,28 +300,29 @@ export default function PropertyDetails() {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-3xl shadow-xl border border-gray-200">
+          <div className="bg-white p-4 md:p-6 rounded-3xl shadow-xl border border-gray-200">
             {/* Description */}
-            <div className="mt-6 text-gray-700">
-              <div class="flex items-center space-x-3 mb-10">
+            <div className=" text-gray-700">
+              <div class="flex items-center space-x-3 mb-5 md:mb-10">
                 <div class="w-0.5 h-12 bg-red-700"></div>
-                <div class="ml-1 mr-4 text-start tracking-widest">
+                <div class="md:ml-1 md:mr-4 text-start tracking-widest">
                   <h3 class="capitalize text-red-700 font-bold text-xl sm:text-2xl md:text-2xl lg:text-2xl">
                     Description
                   </h3>
                 </div>
                 <div class="flex-1 border-t border-red-400"></div>
               </div>
-
-              <p className="text-gray-600">{property.description}</p>
+              <p className="text-gray-600 text-sm md:text-lg">
+                {property.description}
+              </p>
             </div>
           </div>
 
           {/* Reviews */}
-          <div className="bg-white rounded-3xl shadow-xl p-6 border border-gray-200">
+          <div className="bg-white rounded-3xl shadow-xl p-5 md:p-6 border border-gray-200">
             <div class="flex items-center space-x-3 mb-10">
               <div class="w-0.5 h-12 bg-red-700"></div>
-              <div class="ml-1 mr-4 text-start tracking-widest">
+              <div class="md:ml-1 md:mr-4 text-start tracking-widest">
                 <h3 class="capitalize text-red-700 font-bold text-xl sm:text-2xl md:text-2xl lg:text-2xl">
                   Reviews
                 </h3>
@@ -460,10 +467,10 @@ export default function PropertyDetails() {
           </div>
 
           {/* Agent */}
-          <div className="bg-white rounded-3xl shadow-xl p-6 hover:shadow-2xl transition border border-gray-200">
-            <div class="flex items-center space-x-3 mb-10">
+          <div className="bg-white rounded-3xl shadow-xl p-5 md:p-6 hover:shadow-2xl transition border border-gray-200">
+            <div class="flex items-center space-x-3 mb-5 md:mb-10">
               <div class="w-0.5 h-12 bg-red-700"></div>
-              <div class="ml-1 mr-4 text-start tracking-widest">
+              <div class="md:ml-1 md:mr-4 text-start tracking-widest">
                 <h3 class="capitalize text-red-700 font-bold text-xl sm:text-2xl md:text-2xl lg:text-2xl">
                   Agent Info
                 </h3>
