@@ -3,6 +3,7 @@ import Typewriter from "../components/Typewriter";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link, useLocation } from "react-router-dom";
+import Testimonials from "../components/Testimonials";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("sale");
@@ -358,9 +359,10 @@ export default function Home() {
 
             {/* Floating card */}
             <div className="bg-white px-5 sm:px-8 md:px-12 py-8 sm:py-10 md:py-16 md:-ml-16 lg:-ml-28 relative z-10 shadow-md">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-700 mb-3 sm:mb-4">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-red-700 mb-3 sm:mb-4">
                 We Put People First.
               </h2>
+              <hr className="w-20 border-2 text-red-600 " />
               <p className="text-gray-600 text-sm sm:text-base mt-3 sm:mt-5 leading-relaxed mb-3 sm:mb-4">
                 We are a trusted real estate agency with 10+ years of experience
                 connecting buyers with their dream properties. A small river
@@ -384,6 +386,11 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="">
+        <div className="pb-10 md:pb-16 bg-gradient-to-b from-red-50 via-white to-red-50">
+          <Testimonials />
+        </div>
+      </section>
       {/* Contact Section */}
       <section id="contact" className="py-12 sm:py-16 md:py-20 bg-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center">
